@@ -1681,9 +1681,18 @@ function updateAllProgress() {
 }
 
 // ── RESET ─────────────────────────────────────────────────────────────────
+let resetArmed = false;
 function resetAll() {
-  if (!confirm('Reset all progress? This cannot be undone.')) return;
-  localStorage.removeItem(STORE_KEY);
+  const btn = document.querySelector('.reset-btn');
+  if (!resetArmed) {
+    resetArmed = true;
+    btn.textContent = 'Click again to confirm';
+    setTimeout(() => { resetArmed = false; btn.textContent = 'Reset'; }, 3000);
+    return;
+  }
+  resetArmed = false;
+  btn.textContent = 'Reset';
+  try { localStorage.removeItem(STORE_KEY); } catch {}
   applyState({});
   updateAllProgress();
 }
