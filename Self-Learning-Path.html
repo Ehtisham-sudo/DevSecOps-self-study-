@@ -1,0 +1,1702 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Self Learning Path · DevSecOps</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:          #0b0f1a;
+    --surface:     #111827;
+    --surface2:    #1a2235;
+    --border:      #1e2d45;
+    --border2:     #263652;
+    --accent:      #38bdf8;
+    --accent2:     #7dd3fc;
+    --green:       #34d399;
+    --amber:       #fbbf24;
+    --red:         #f87171;
+    --purple:      #a78bfa;
+    --text:        #e2e8f0;
+    --text-muted:  #64748b;
+    --text-dim:    #94a3b8;
+    --mono:        'IBM Plex Mono', monospace;
+    --sans:        'Inter', sans-serif;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 15px;
+    line-height: 1.7;
+    min-height: 100vh;
+  }
+
+  /* ── TOP NAV ── */
+  .topnav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(11, 15, 26, 0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 52px;
+    gap: 16px;
+  }
+  .topnav-brand {
+    font-family: var(--mono);
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--accent);
+    letter-spacing: .04em;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .topnav-brand span { color: var(--text-dim); font-weight: 400; }
+
+  .global-bar-wrap {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+  }
+  .global-bar-track {
+    flex: 1;
+    height: 6px;
+    background: var(--border);
+    border-radius: 99px;
+    overflow: hidden;
+  }
+  .global-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent), var(--green));
+    border-radius: 99px;
+    transition: width .5s ease;
+    width: 0%;
+  }
+  .global-pct {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--accent);
+    white-space: nowrap;
+    min-width: 38px;
+    text-align: right;
+  }
+  .reset-btn {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--text-muted);
+    background: none;
+    border: 1px solid var(--border2);
+    border-radius: 4px;
+    padding: 3px 8px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: color .2s, border-color .2s;
+  }
+  .reset-btn:hover { color: var(--red); border-color: var(--red); }
+
+  /* ── HERO ── */
+  .hero {
+    padding: 64px 24px 40px;
+    max-width: 860px;
+    margin: 0 auto;
+  }
+  .hero-eyebrow {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: .12em;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  .hero h1 {
+    font-size: clamp(26px, 4vw, 40px);
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -.02em;
+    margin-bottom: 14px;
+  }
+  .hero h1 .hl { color: var(--accent); }
+  .hero-sub {
+    color: var(--text-dim);
+    font-size: 15px;
+    max-width: 580px;
+    margin-bottom: 28px;
+  }
+
+  /* ── PREREQS ── */
+  .prereq-box {
+    background: var(--surface);
+    border: 1px solid var(--border2);
+    border-left: 3px solid var(--amber);
+    border-radius: 8px;
+    padding: 18px 22px;
+    margin-bottom: 40px;
+    max-width: 860px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .prereq-title {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: .1em;
+    color: var(--amber);
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  .prereq-list {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .prereq-list li {
+    font-size: 13px;
+    color: var(--text-dim);
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 4px 10px;
+    font-family: var(--mono);
+  }
+
+  /* ── LEGEND ── */
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    padding: 0 24px 36px;
+    max-width: 860px;
+    margin: 0 auto;
+  }
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 12px;
+    color: var(--text-dim);
+    font-family: var(--mono);
+  }
+  .legend-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+  }
+  .legend-dot.read  { background: var(--accent); }
+  .legend-dot.study { background: var(--purple); }
+  .legend-dot.lab   { background: var(--green); }
+
+  /* ── MAIN LAYOUT ── */
+  .course {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 0 24px 80px;
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+  }
+
+  /* ── CHAPTER CARD ── */
+  .chapter {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  .chapter-header {
+    padding: 20px 24px 16px;
+    border-bottom: 1px solid var(--border);
+    cursor: pointer;
+    user-select: none;
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+  }
+  .chapter-header:hover { background: rgba(56,189,248,.03); }
+  .chapter-num {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--text-muted);
+    letter-spacing: .1em;
+    margin-top: 2px;
+    flex-shrink: 0;
+    min-width: 28px;
+  }
+  .chapter-meta { flex: 1; min-width: 0; }
+  .chapter-title {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 4px;
+    line-height: 1.3;
+  }
+  .chapter-tag-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 6px;
+  }
+  .tag {
+    font-family: var(--mono);
+    font-size: 10px;
+    padding: 2px 7px;
+    border-radius: 3px;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+  .tag-blue  { background: rgba(56,189,248,.12); color: var(--accent2); border: 1px solid rgba(56,189,248,.2); }
+  .tag-green { background: rgba(52,211,153,.12); color: var(--green);  border: 1px solid rgba(52,211,153,.2); }
+  .tag-amber { background: rgba(251,191,36,.10); color: var(--amber);  border: 1px solid rgba(251,191,36,.18); }
+
+  .chapter-progress-wrap {
+    margin-top: 10px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .chapter-bar {
+    flex: 1;
+    height: 4px;
+    background: var(--border);
+    border-radius: 99px;
+    overflow: hidden;
+  }
+  .chapter-bar-fill {
+    height: 100%;
+    border-radius: 99px;
+    background: linear-gradient(90deg, var(--accent), var(--green));
+    transition: width .4s ease;
+  }
+  .chapter-pct {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--text-muted);
+    min-width: 32px;
+    text-align: right;
+  }
+
+  .chevron {
+    width: 18px; height: 18px;
+    color: var(--text-muted);
+    transition: transform .25s ease;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .chapter.open .chevron { transform: rotate(90deg); }
+
+  /* ── CHAPTER BODY ── */
+  .chapter-body {
+    display: none;
+    padding: 0;
+  }
+  .chapter.open .chapter-body { display: block; }
+
+  /* ── SECTION (Read / Study / Lab) ── */
+  .section {
+    border-top: 1px solid var(--border);
+  }
+  .section-header {
+    padding: 14px 24px 12px 24px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .section-icon {
+    font-size: 15px;
+    flex-shrink: 0;
+  }
+  .section-label {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    font-weight: 600;
+  }
+  .section.read  .section-label { color: var(--accent); }
+  .section.study .section-label { color: var(--purple); }
+  .section.lab   .section-label { color: var(--green); }
+
+  /* ── TOPIC ITEMS ── */
+  .topics { padding: 0 24px 18px; display: flex; flex-direction: column; gap: 4px; }
+
+  .topic-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 9px 12px;
+    border-radius: 6px;
+    transition: background .15s;
+    cursor: pointer;
+  }
+  .topic-item:hover { background: var(--surface2); }
+  .topic-item.done  { opacity: .55; }
+
+  .topic-check {
+    width: 16px; height: 16px;
+    border-radius: 3px;
+    border: 1.5px solid var(--border2);
+    background: var(--surface);
+    flex-shrink: 0;
+    margin-top: 2px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background .15s, border-color .15s;
+    cursor: pointer;
+  }
+  .topic-item.done .topic-check {
+    background: var(--green);
+    border-color: var(--green);
+  }
+  .topic-check-svg { display: none; }
+  .topic-item.done .topic-check-svg { display: block; }
+
+  .topic-content { flex: 1; min-width: 0; }
+  .topic-title {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text);
+    line-height: 1.4;
+  }
+  .topic-item.done .topic-title { text-decoration: line-through; color: var(--text-muted); }
+
+  .topic-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 5px;
+  }
+  .topic-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 11px;
+    font-family: var(--mono);
+    color: var(--text-muted);
+    text-decoration: none;
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    padding: 2px 7px;
+    transition: color .15s, border-color .15s, background .15s;
+  }
+  .topic-link:hover { color: var(--accent); border-color: var(--accent); background: rgba(56,189,248,.06); }
+  .topic-link.docs  { }
+  .topic-link.github { }
+  .topic-link.owasp { color: rgba(251,191,36,.8); border-color: rgba(251,191,36,.25); }
+  .topic-link.owasp:hover { color: var(--amber); border-color: var(--amber); background: rgba(251,191,36,.06); }
+
+  .topic-note {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-top: 4px;
+    line-height: 1.5;
+  }
+
+  /* ── FOOTER ── */
+  .footer {
+    text-align: center;
+    padding: 40px 24px;
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--text-muted);
+    border-top: 1px solid var(--border);
+    letter-spacing: .04em;
+  }
+
+  /* ── SCROLLBAR ── */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 99px; }
+
+  @media (max-width: 600px) {
+    .hero { padding: 40px 16px 28px; }
+    .prereq-box, .legend, .course { padding-left: 16px; padding-right: 16px; }
+    .chapter-header { padding: 16px; }
+    .section-header { padding: 12px 16px 10px; }
+    .topics { padding: 0 16px 14px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ── TOP NAV ── -->
+<nav class="topnav">
+  <div class="topnav-brand">Self Learning Path <span>/ DevSecOps</span></div>
+  <div class="global-bar-wrap">
+    <div class="global-bar-track">
+      <div class="global-bar-fill" id="globalFill"></div>
+    </div>
+    <div class="global-pct" id="globalPct">0%</div>
+  </div>
+  <button class="reset-btn" onclick="resetAll()">Reset</button>
+</nav>
+
+<!-- ── HERO ── -->
+<div class="hero">
+  <div class="hero-eyebrow">DevSecOps · Self-Paced</div>
+  <h1>Self Learning <span class="hl">Path</span></h1>
+  <p class="hero-sub">A structured, hands-on DevSecOps path — from CI/CD pipelines to vulnerability management. Every topic follows a <strong>Read → Study → Lab</strong> flow.</p>
+</div>
+
+<!-- ── PREREQS ── -->
+<div class="prereq-box" style="margin: 0 auto 16px; max-width:860px; margin-left:auto; margin-right:auto; margin-bottom:16px; padding-left:24px; padding-right:24px;">
+  <div class="prereq-title">⚠ Prerequisites</div>
+  <ul class="prereq-list">
+    <li>Linux command line (bash, file system, permissions)</li>
+    <li>Basic networking (HTTP, ports, DNS)</li>
+    <li>Git fundamentals</li>
+    <li>OWASP Top 10 awareness</li>
+    <li>Docker basics (pull, run, build)</li>
+  </ul>
+</div>
+
+<!-- ── LEGEND ── -->
+<div class="legend">
+  <div class="legend-item"><div class="legend-dot read"></div> 📖 Read — background & theory</div>
+  <div class="legend-item"><div class="legend-dot study"></div> 🎓 Study — deep dives & docs</div>
+  <div class="legend-item"><div class="legend-dot lab"></div> 🧪 Lab — hands-on practice</div>
+</div>
+
+<!-- ── COURSE ── -->
+<div class="course" id="course">
+
+  <!-- ═══════════════════════════════════════
+       CHAPTER 1 — Introduction to DevOps & CI/CD
+  ════════════════════════════════════════ -->
+  <div class="chapter" id="ch1">
+    <div class="chapter-header" onclick="toggleChapter('ch1')">
+      <div class="chapter-num">01</div>
+      <div class="chapter-meta">
+        <div class="chapter-title">Introduction to DevOps &amp; CI/CD</div>
+        <div class="chapter-tag-row">
+          <span class="tag tag-blue">Foundations</span>
+          <span class="tag tag-green">Pipeline</span>
+        </div>
+        <div class="chapter-progress-wrap">
+          <div class="chapter-bar"><div class="chapter-bar-fill" id="ch1-bar"></div></div>
+          <div class="chapter-pct" id="ch1-pct">0%</div>
+        </div>
+      </div>
+      <svg class="chevron" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M7.293 4.293a1 1 0 011.414 0l5 5a1 1 0 010 1.414l-5 5a1 1 0 01-1.414-1.414L11.586 10 7.293 5.707a1 1 0 010-1.414z"/></svg>
+    </div>
+    <div class="chapter-body">
+
+      <div class="section read">
+        <div class="section-header"><span class="section-icon">📖</span><span class="section-label">Read</span></div>
+        <div class="topics">
+          <div class="topic-item" id="t-1-1" onclick="toggleTopic('t-1-1')">
+            <div class="topic-check"><svg class="topic-check-svg" width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div class="topic-content">
+              <div class="topic-title">What is DevOps? Culture, principles, and the three ways</div>
+              <div class="topic-links">
+                <a class="topic-link" href="https://github.com/kamranahmedse/developer-roadmap" target="_blank" rel="noopener">DevOps Roadmap</a>
+                <a class="topic-link owasp" href="https://owasp.org/www-project-devsecops-guideline/" target="_blank" rel="noopener">OWASP DevSecOps Guide</a>
+              </div>
+              <div class="topic-note">Understand the cultural shift from siloed Dev/Ops teams to shared responsibility.</div>
+            </div>
+          </div>
+          <div class="topic-item" id="t-1-2" onclick="toggleTopic('t-1-2')">
+            <div class="topic-check"><svg class="topic-check-svg" width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div class="topic-content">
+              <div class="topic-title">CI/CD concepts — Continuous Integration, Delivery, Deployment</div>
+              <div class="topic-links">
+                <a class="topic-link" href="https://docs.gitlab.com/ci/introduction/" target="_blank" rel="noopener">GitLab CI/CD Intro</a>
+              </div>
+              <div class="topic-note">Key stages: source → build → test → scan → deploy → monitor.</div>
+            </div>
+          </div>
+          <div class="topic-item" id="t-1-3" onclick="toggleTopic('t-1-3')">
+            <div class="topic-check"><svg class="topic-check-svg" width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div class="topic-content">
+              <div class="topic-title">DevSecOps — shifting security left</div>
+              <div class="topic-links">
+                <a class="topic-link owasp" href="https://owasp.org/www-project-devsecops-guideline/" target="_blank" rel="noopener">OWASP DevSecOps Guideline</a>
+              </div>
+              <div class="topic-note">Security integrated at every pipeline stage rather than bolted on at the end.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section study">
+        <div class="section-header"><span class="section-icon">🎓</span><span class="section-label">Study</span></div>
+        <div class="topics">
+          <div class="topic-item" id="t-1-4" onclick="toggleTopic('t-1-4')">
+            <div class="topic-check"><svg class="topic-check-svg" width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div class="topic-content">
+              <div class="topic-title">OWASP DevSecOps Maturity Model (DSOMM) — four levels explained</div>
+              <div class="topic-links">
+                <a class="topic-link owasp" href="https://owasp.org/www-project-devsecops-maturity-model/" target="_blank" rel="noopener">OWASP DSOMM</a>
+                <a class="topic-link" href="https://dsomm.owasp.org/" target="_blank" rel="noopener">Live Matrix Tool</a>
+                <a class="topic-link" href="https://github.com/devsecopsmaturitymodel/DevSecOps-MaturityModel" target="_blank" rel="noopener">GitHub</a>
+              </div>
+              <div class="topic-note">Dimensions: Culture, Implementation, Info Gathering, Test &amp; Verification. Use the interactive matrix to assess your current level.</div>
+            </div>
+          </div>
+          <div class="topic-item" id="t-1-5" onclick="toggleTopic('t-1-5')">
+            <div class="topic-check"><svg class="topic-check-svg" width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div class="topic-content">
+              <div class="topic-title">Secure SDLC phases and security gates</div>
+              <div class="topic-links">
+                <a class="topic-link owasp" href="https://owasp.org/www-project-devsecops-guideline/latest/00a-Overview" target="_blank" rel="noopener">OWASP Guide: Overview</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section lab">
+        <div class="section-header"><span class="section-icon">🧪</span><span class="section-label">Lab</span></div>
+        <div class="topics">
+          <div class="topic-item" id="t-1-6" onclick="toggleTopic('t-1-6')">
+            <div class="topic-check"><svg class="topic-check-svg" width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div class="topic-content">
+              <div class="topic-title">Map your current project/org to DSOMM levels using the interactive tool at dsomm.owasp.org</div>
+              <div class="topic-links">
+                <a class="topic-link owasp" href="https://dsomm.owasp.org/usage" target="_blank" rel="noopener">DSOMM Usage Guide</a>
+              </div>
+              <div class="topic-note">Goal: produce a radar diagram of your current security maturity across all dimensions.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════
+       CHAPTER 2 — Tools of the Trade
+  ════════════════════════════════════════ -->
+  <div class="chapter" id="ch2">
+    <div class="chapter-header" onclick="toggleChapter('ch2')">
+      <div class="chapter-num">02</div>
+      <div class="chapter-meta">
+        <div class="chapter-title">Tools of the Trade</div>
+        <div class="chapter-tag-row">
+          <span class="tag tag-blue">GitLab</span>
+          <span class="tag tag-blue">Docker</span>
+          <span class="tag tag-blue">Jenkins</span>
+          <span class="tag tag-green">Ansible</span>
+          <span class="tag tag-amber">ZAP</span>
+          <span class="tag tag-amber">InSpec</span>
+        </div>
+        <div class="chapter-progress-wrap">
+          <div class="chapter-bar"><div class="chapter-bar-fill" id="ch2-bar"></div></div>
+          <div class="chapter-pct" id="ch2-pct">0%</div>
+        </div>
+      </div>
+      <svg class="chevron" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M7.293 4.293a1 1 0 011.414 0l5 5a1 1 0 010 1.414l-5 5a1 1 0 01-1.414-1.414L11.586 10 7.293 5.707a1 1 0 010-1.414z"/></svg>
+    </div>
+    <div class="chapter-body">
+
+      <div class="section read">
+        <div class="section-header"><span class="section-icon">📖</span><span class="section-label">Read</span></div>
+        <div class="topics">
+          <div class="topic-item" id="t-2-1" onclick="toggleTopic('t-2-1')">
+            <div class="topic-check"><svg class="topic-check-svg" width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div class="topic-content">
+              <div class="topic-title">GitLab CI/CD — pipelines, jobs, stages, runners</div>
+              <div class="topic-links">
+                <a class="topic-link" href="https://docs.gitlab.com/ci/" target="_blank" rel="noopener">GitLab CI/CD Docs</a>
+                <a class="topic-link" href="https://docs.gitlab.com/ci/yaml/" target="_blank" rel="noopener">.gitlab-ci.yml Reference</a>
+              </div>
+            </div>
+          </div>
+          <div class="topic-item" id="t-2-2" onclick="toggleTopic('t-2-2')">
+            <div class="topic-check"><svg class="topic-check-svg" width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div class="topic-content">
+              <div class="topic-title">Docker — images, containers, Dockerfile, registries</div>
+              <div class="topic-links">
+                <a class="topic-link" href="https://docs.docker.com/get-started/docker-overview/" target="_blank" rel="noopener">Docker Overview</a>
+                <a class="topic-link" href="https://docs.docker.com/reference/dockerfile/" target="_blank" rel="noopener">Dockerfile Reference</a>
+              </div>
+            </div>
+          </div>
+          <div class="topic-item" id="t-2-3" onclick="toggleTopic('t-2-3')">
+            <div class="topic-check"><svg class="topic-check-svg" width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div class="topic-content">
+              <div class="topic-title">Jenkins — architecture, plugins, Jenkinsfile</div>
+              <div class="topic-links">
+                <a class="topic-link" href="https://www.jenkins.io/doc/" target="_blank" rel="noopener">Jenkins Docs</a>
+                <a class="topic-link" href="https://www.jenkins.io/doc/book/pipeline/" target="_blank" rel="noopener">Pipeline Syntax</a>
+              </div>
+            </div>
+          </div>
+          <div class="topic-item" id="t-2-4" onclick="toggleTopic('t-2-4')">
+            <div class="topic-check"><svg class="topic-check-svg" width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div class="topic-content">
+              <div class="topic-title">Ansible — playbooks, inventory, modules</div>
+              <div class="topic-links">
+                <a class="topic-link" href="https://docs.ansible.com/" target="_blank" rel="noopener">Ansible Docs</a>
+                <a class="topic-link" href="https://docs.ansible.com/projects/ansible/latest/getting_started/index.html" target="_blank" rel="noopener">Getting Started</a>
+              </div>
+            </div>
+          </div>
+          <div class="topic-item" id="t-2-5" onclick="toggleTopic('t-2-5')">
+            <div class="topic-check"><svg class="topic-check-svg" width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div class="topic-content">
+              <div class="topic-title">OWASP ZAP — web scanner overview</div>
+              <div class="topic-links">
+                <a class="topic-link owasp" href="https://www.zaproxy.org/" target="_blank" rel="noopener">ZAP Homepage</a>
+                <a class="topic-link" href="https://www.zaproxy.org/docs/" target="_blank" rel="noopener">ZAP Docs</a>
+              </div>
+            </div>
+          </div>
+          <div class="topic-item" id="t-2-6" onclick="toggleTopic('t-2-6')">
+            <div class="topic-check"><svg class="topic-check-svg" width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div class="topic-content">
+              <div class="topic-title">Chef InSpec — compliance as code overview</div>
+              <div class="topic-links">
+                <a class="topic-link" href="https://docs.chef.io/inspec/" target="_blank" rel="noopener">InSpec Docs</a>
+                <a class="topic-link" href="https://github.com/inspec/inspec" target="_blank" rel="noopener">GitHub</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section study">
+        <div class="section-header"><span class="section-icon">🎓</span><span class="section-label">Study</span></div>
+        <div class="topics">
+          <div class="topic-item" id="t-2-7" onclick="toggleTopic('t-2-7')">
+            <div class="topic-check"><svg class="topic-check-svg" width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div class="topic-content">
+              <div class="topic-title">GitLab Security features — SAST, DAST, Dependency scanning templates</div>
+              <div class="topic-links">
+                <a class="topic-link" href="https://docs.gitlab.com/user/application_security/" target="_blank" rel="noopener">GitLab AppSec Docs</a>
+              </div>
+            </div>
+          </div>
+          <div class="topic-item" id="t-2-8" onclick="toggleTopic('t-2-8')">
+            <div class="topic-check"><svg class="topic-check-svg" width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div class="topic-content">
+              <div class="topic-title">Docker security best practices — non-root users, multi-stage builds, image scanning</div>
+              <div class="topic-links">
+                <a class="topic-link" href="https://docs.docker.com/build/building/best-practices/" target="_blank" rel="noopener">Docker Build Best Practices</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section lab">
+        <div class="section-header"><span class="section-icon">🧪</span><span class="section-label">Lab</span></div>
+        <div class="topics">
+          <div class="topic-item" id="t-2-9" onclick="toggleTopic('t-2-9')">
+            <div class="topic-check"><svg class="topic-check-svg" width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div class="topic-content">
+              <div class="topic-title">Create a GitLab project and write a basic .gitlab-ci.yml with build + test stages</div>
+              <div class="topic-links">
+                <a class="topic-link" href="https://docs.gitlab.com/ci/quick_start/" target="_blank" rel="noopener">GitLab CI Quick Start</a>
+              </div>
+            </div>
+          </div>
+          <div class="topic-item" id="t-2-10" onclick="toggleTopic('t-2-10')">
+            <div class="topic-check"><svg class="topic-check-svg" width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div class="topic-content">
+              <div class="topic-title">Build and run a Docker container; expose a port, inspect layers</div>
+              <div class="topic-links">
+                <a class="topic-link" href="https://docs.docker.com/get-started/" target="_blank" rel="noopener">Docker Get Started</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════
+       CHAPTER 3 — Secure SDLC & CI/CD + DSOMM
+  ════════════════════════════════════════ -->
+  <div class="chapter" id="ch3">
+    <div class="chapter-header" onclick="toggleChapter('ch3')">
+      <div class="chapter-num">03</div>
+      <div class="chapter-meta">
+        <div class="chapter-title">Secure SDLC &amp; CI/CD Pipeline + DSOMM</div>
+        <div class="chapter-tag-row">
+          <span class="tag tag-amber">SDLC</span>
+          <span class="tag tag-amber">DSOMM</span>
+          <span class="tag tag-green">Pipeline Security</span>
+        </div>
+        <div class="chapter-progress-wrap">
+          <div class="chapter-bar"><div class="chapter-bar-fill" id="ch3-bar"></div></div>
+          <div class="chapter-pct" id="ch3-pct">0%</div>
+        </div>
+      </div>
+      <svg class="chevron" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M7.293 4.293a1 1 0 011.414 0l5 5a1 1 0 010 1.414l-5 5a1 1 0 01-1.414-1.414L11.586 10 7.293 5.707a1 1 0 010-1.414z"/></svg>
+    </div>
+    <div class="chapter-body">
+
+      <div class="section read">
+        <div class="section-header"><span class="section-icon">📖</span><span class="section-label">Read</span></div>
+        <div class="topics">
+          <div class="topic-item" id="t-3-1" onclick="toggleTopic('t-3-1')">
+            <div class="topic-check"><svg class="topic-check-svg" width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div class="topic-content">
+              <div class="topic-title">Secure SDLC — threat modeling, security requirements, design review</div>
+              <div class="topic-links">
+                <a class="topic-link owasp" href="https://owasp.org/www-project-devsecops-guideline/" target="_blank" rel="noopener">OWASP DevSecOps Guideline</a>
+              </div>
+            </div>
+          </div>
+          <div class="topic-item" id="t-3-2" onclick="toggleTopic('t-3-2')">
+            <div class="topic-check"><svg class="topic-check-svg" width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div class="topic-content">
+              <div class="topic-title">Security gates — fail-fast policies, vulnerability thresholds in pipelines</div>
+              <div class="topic-links">
+                <a class="topic-link" href="https://docs.gitlab.com/user/application_security/policies/" target="_blank" rel="noopener">GitLab Security Policies</a>
+              </div>
+            </div>
+          </div>
+          <div class="topic-item" id="t-3-3" onclick="toggleTopic('t-3-3')">
+            <div class="topic-check"><svg class="topic-check-svg" width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div class="topic-content">
+              <div class="topic-title">OWASP Top 10 — current edition and how each risk maps to pipeline controls</div>
+              <div class="topic-links">
+                <a class="topic-link owasp" href="https://owasp.org/www-project-top-ten/" target="_blank" rel="noopener">OWASP Top 10</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section study">
+        <div class="section-header"><span class="section-icon">🎓</span><span class="section-label">Study</span></div>
+        <div class="topics">
+          <div class="topic-item" id="t-3-4" onclick="toggleTopic('t-3-4')">
+            <div class="topic-check"><svg class="topic-check-svg" width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div class="topic-content">
+              <div class="topic-title">DSOMM four maturity levels in depth — dimensions, sub-dimensions, activities</div>
+              <div class="topic-links">
+                <a class="topic-link owasp" href="https://owasp.org/www-project-devsecops-maturity-model/" target="_blank" rel="noopener">OWASP DSOMM Project</a>
+                <a class="topic-link" href="https://dsomm.owasp.org/usage" target="_blank" rel="noopener">DSOMM Usage Guide</a>
+              </div>
+            </div>
+          </div>
+          <div class="topic-item" id="t-3-5" onclick="toggleTopic('t-3-5')">
+            <div class="topic-check"><svg class="topic-check-svg" width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div class="topic-content">
+              <div class="topic-title">Pipeline secrets management — environment variables, vault patterns, no hardcoding</div>
+              <div class="topic-links">
+                <a class="topic-link" href="https://docs.gitlab.com/ci/variables/" target="_blank" rel="noopener">GitLab CI Variables</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section lab">
+        <div class="section-header"><span class="section-icon">🧪</span><span class="section-label">Lab</span></div>
+        <div class="topics">
+          <div class="topic-item" id="t-3-6" onclick="toggleTopic('t-3-6')">
+            <div class="topic-check"><svg class="topic-check-svg" width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div class="topic-content">
+              <div class="topic-title">Extend your GitLab pipeline to include a dedicated "security" stage with placeholder jobs for SCA, SAST, DAST</div>
+              <div class="topic-links">
+                <a class="topic-link" href="https://docs.gitlab.com/user/application_security/sast/#configuration" target="_blank" rel="noopener">Enable SAST in GitLab</a>
+              </div>
+              <div class="topic-note">Use <code>allow_failure: true</code> initially so the pipeline still passes while you tune thresholds.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════
+       CHAPTER 4 — SCA
+  ════════════════════════════════════════ -->
+  <div class="chapter" id="ch4">
+    <div class="chapter-header" onclick="toggleChapter('ch4')">
+      <div class="chapter-num">04</div>
+      <div class="chapter-meta">
+        <div class="chapter-title">Software Component Analysis (SCA)</div>
+        <div class="chapter-tag-row">
+          <span class="tag tag-amber">OWASP Dep-Check</span>
+          <span class="tag tag-amber">Safety</span>
+          <span class="tag tag-amber">RetireJS</span>
+          <span class="tag tag-blue">Snyk</span>
+        </div>
+        <div class="chapter-progress-wrap">
+          <div class="chapter-bar"><div class="chapter-bar-fill" id="ch4-bar"></div></div>
+          <div class="chapter-pct" id="ch4-pct">0%</div>
+        </div>
+      </div>
+      <svg class="chevron" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M7.293 4.293a1 1 0 011.414 0l5 5a1 1 0 010 1.414l-5 5a1 1 0 01-1.414-1.414L11.586 10 7.293 5.707a1 1 0 010-1.414z"/></svg>
+    </div>
+    <div class="chapter-body">
+
+      <div class="section read">
+        <div class="section-header"><span class="section-icon">📖</span><span class="section-label">Read</span></div>
+        <div class="topics">
+          <div class="topic-item" id="t-4-1" onclick="toggleTopic('t-4-1')">
+            <div class="topic-check"><svg class="topic-check-svg" width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div class="topic-content">
+              <div class="topic-title">What is SCA? Vulnerable dependencies, CVE, CPE, NVD</div>
+              <div class="topic-links">
+                <a class="topic-link owasp" href="https://owasp.org/www-project-dependency-check/" target="_blank" rel="noopener">OWASP Dependency-Check</a>
+              </div>
+              <div class="topic-note">Maps to OWASP Top 10 A06:2021 — Vulnerable and Outdated Components.</div>
+            </div>
+          </div>
+          <div class="topic-item" id="t-4-2" onclick="toggleTopic('t-4-2')">
+            <div class="topic-check"><svg class="topic-check-svg" width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div class="topic-content">
+              <div class="topic-title">OWASP Dependency-Check — how CPE matching and CVE lookup work</div>
+              <div class="topic-links">
+                <a class="topic-link owasp" href="https://owasp.org/www-project-dependency-check/" target="_blank" rel="noopener">OWASP Project Page</a>
+                <a class="topic-link" href="https://github.com/dependency-check/DependencyCheck" target="_blank" rel="noopener">GitHub</a>
+              </div>
+            </div>
+          </div>
+          <div class="topic-item" id="t-4-3" onclick="toggleTopic('t-4-3')">
+            <div class="topic-check"><svg class="topic-check-svg" width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div class="topic-content">
+              <div class="topic-title">RetireJS — JavaScript library vulnerability scanner</div>
+              <div class="topic-links">
+                <a class="topic-link" href="https://github.com/RetireJS/retire.js" target="_blank" rel="noopener">RetireJS GitHub</a>
+                <a class="topic-link" href="https://retirejs.github.io/retire.js/" target="_blank" rel="noopener">RetireJS Site</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section study">
+        <div class="section-header"><span class="section-icon">🎓</span><span class="section-label">Study</span></div>
+        <div class="topics">
+          <div class="topic-item" id="t-4-4" onclick="toggleTopic('t-4-4')">
+            <div class="topic-check"><svg class="topic-check-svg" width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div class="topic-content">
+              <div class="topic-title">OWASP Dependency-Check CLI reference and HTML/JSON report format</div>
+              <div class="topic-links">
+                <a class="topic-link" href="https://dependency-check.github.io/DependencyCheck/dependency-check-cli/index.html" target="_blank" rel="noopener">CLI Docs</a>
+              </div>
+            </div>
+          </div>
+          <div class="topic-item" id="t-4-5" onclick="toggleTopic('t-4-5')">
+            <div class="topic-check"><svg class="topic-check-svg" width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div class="topic-content">
+              <div class="topic-title">Snyk — developer-first SCA with fix PRs</div>
+              <div class="topic-links">
+                <a class="topic-link" href="https://docs.snyk.io/" target="_blank" rel="noopener">Snyk Docs</a>
+                <a class="topic-link" href="https://github.com/snyk/cli" target="_blank" rel="noopener">Snyk CLI GitHub</a>
+              </div>
+              <div class="topic-note">Snyk CLI is free for open-source projects. Run <code>snyk test</code> in a repo to list vulnerable deps.</div>
+            </div>
+          </div>
+          <div class="topic-item" id="t-4-6" onclick="toggleTopic('t-4-6')">
+            <div class="topic-check"><svg class="topic-check-svg" width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div class="topic-content">
+              <div class="topic-title">pip-audit / Safety — Python dependency vulnerability scanning</div>
+              <div class="topic-links">
+                <a class="topic-link" href="https://github.com/pypa/pip-audit" target="_blank" rel="noopener">pip-audit GitHub</a>
+                <a class="topic-link" href="https://github.com/pyupio/safety" target="_blank" rel="noopener">Safety GitHub</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section lab">
+        <div class="section-header"><span class="section-icon">🧪</span><span class="section-label">Lab</span></div>
+        <div class="topics">
+          <div class="topic-item" id="t-4-7" onclick="toggleTopic('t-4-7')">
+            <div class="topic-check"><svg class="topic-check-svg" width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div class="topic-content">
+              <div class="topic-title">Run OWASP Dependency-Check against a Java/Python project and interpret the HTML report</div>
+              <div class="topic-links">
+                <a class="topic-link" href="https://dependency-check.github.io/DependencyCheck/" target="_blank" rel="noopener">Download & Quickstart</a>
+              </div>
+              <div class="topic-note">Command: <code>dependency-check.sh --project myApp --scan ./src --out ./report</code></div>
+            </div>
+          </div>
+          <div class="topic-item" id="t-4-8" onclick="toggleTopic('t-4-8')">
+            <div class="topic-check"><svg class="topic-check-svg" width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div class="topic-content">
+              <div class="topic-title">Add a Dependency-Check job to your GitLab/Jenkins pipeline, set CVSS threshold to fail builds</div>
+              <div class="topic-links">
+                <a class="topic-link" href="https://dependency-check.github.io/DependencyCheck/" target="_blank" rel="noopener">Dep-Check Docs</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════
+       CHAPTER 5 — SAST
+  ════════════════════════════════════════ -->
+  <div class="chapter" id="ch5">
+    <div class="chapter-header" onclick="toggleChapter('ch5')">
+      <div class="chapter-num">05</div>
+      <div class="chapter-meta">
+        <div class="chapter-title">Static Application Security Testing (SAST)</div>
+        <div class="chapter-tag-row">
+          <span class="tag tag-amber">SpotBugs</span>
+          <span class="tag tag-amber">Brakeman</span>
+          <span class="tag tag-amber">Bandit</span>
+          <span class="tag tag-green">TruffleHog</span>
+        </div>
+        <div class="chapter-progress-wrap">
+          <div class="chapter-bar"><div class="chapter-bar-fill" id="ch5-bar"></div></div>
+          <div class="chapter-pct" id="ch5-pct">0%</div>
+        </div>
+      </div>
+      <svg class="chevron" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M7.293 4.293a1 1 0 011.414 0l5 5a1 1 0 010 1.414l-5 5a1 1 0 01-1.414-1.414L11.586 10 7.293 5.707a1 1 0 010-1.414z"/></svg>
+    </div>
+    <div class="chapter-body">
+
+      <div class="section read">
+        <div class="section-header"><span class="section-icon">📖</span><span class="section-label">Read</span></div>
+        <div class="topics">
+          <div class="topic-item" id="t-5-1" onclick="toggleTopic('t-5-1')">
+            <div class="topic-check"><svg class="topic-check-svg" width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div class="topic-content">
+              <div class="topic-title">What is SAST? AST analysis, taint tracking, false positives</div>
+              <div class="topic-links">
+                <a class="topic-link owasp" href="https://owasp.org/www-community/Source_Code_Analysis_Tools" target="_blank" rel="noopener">OWASP Source Code Analysis</a>
+              </div>
+            </div>
+          </div>
+          <div class="topic-item" id="t-5-2" onclick="toggleTopic('t-5-2')">
+            <div class="topic-check"><svg class="topic-check-svg" width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div class="topic-content">
+              <div class="topic-title">SpotBugs — Java bytecode analysis + Find Security Bugs plugin</div>
+              <div class="topic-links">
+                <a class="topic-link" href="https://spotbugs.github.io/" target="_blank" rel="noopener">SpotBugs Site</a>
+                <a class="topic-link" href="https://github.com/spotbugs/spotbugs" target="_blank" rel="noopener">GitHub</a>
+                <a class="topic-link" href="https://find-sec-bugs.github.io/" target="_blank" rel="noopener">Find Security Bugs</a>
+              </div>
+              <div class="topic-note">400+ bug patterns. The Find Security Bugs plugin adds 144 security vulnerability types covering OWASP Top 10.</div>
+            </div>
+          </div>
+          <div class="topic-item" id="t-5-3" onclick="toggleTopic('t-5-3')">
+            <div class="topic-check"><svg class="topic-check-svg" width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div class="topic-content">
+              <div class="topic-title">Brakeman — Rails-specific SAST scanner</div>
+              <div class="topic-links">
+                <a class="topic-link" href="https://brakemanscanner.org/" target="_blank" rel="noopener">Brakeman Site</a>
+                <a class="topic-link" href="https://github.com/presidentbeef/brakeman" target="_blank" rel="noopener">GitHub</a>
+                <a class="topic-link" href="https://brakemanscanner.org/docs/" target="_blank" rel="noopener">Docs</a>
+              </div>
+            </div>
+          </div>
+          <div class="topic-item" id="t-5-4" onclick="toggleTopic('t-5-4')">
+            <div class="topic-check"><svg class="topic-check-svg" width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div class="topic-content">
+              <div class="topic-title">Bandit — Python security linter (PyCQA)</div>
+              <div class="topic-links">
+                <a class="topic-link" href="https://github.com/PyCQA/bandit" target="_blank" rel="noopener">GitHub</a>
+                <a class="topic-link" href="https://bandit.readthedocs.io/en/latest/" target="_blank" rel="noopener">Docs</a>
+              </div>
+              <div class="topic-note">Processes Python files into ASTs, runs 47+ security check plugins. Install: <code>pip install bandit</code></div>
+            </div>
+          </div>
+          <div class="topic-item" id="t-5-5" onclick="toggleTopic('t-5-5')">
+            <div class="topic-check"><svg class="topic-check-svg" width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div class="topic-content">
+              <div class="topic-title">Secrets scanning with TruffleHog — detecting leaked credentials in git history</div>
+              <div class="topic-links">
+                <a class="topic-link" href="https://github.com/trufflesecurity/trufflehog" target="_blank" rel="noopener">TruffleHog GitHub</a>
+              </div>
+              <div class="topic-note">Classifies 800+ secret types with live credential verification. Scans git history, Docker images, S3 buckets.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section study">
+        <div class="section-header"><span class="section-icon">🎓</span><span class="section-label">Study</span></div>
+        <div class="topics">
+          <div class="topic-item" id="t-5-6" onclick="toggleTopic('t-5-6')">
+            <div class="topic-check"><svg class="topic-check-svg" width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div class="topic-content">
+              <div class="topic-title">SpotBugs Maven plugin configuration — <code>spotbugs-maven-plugin</code> report formats</div>
+              <div class="topic-links">
+                <a class="topic-link" href="https://spotbugs.github.io/spotbugs-maven-plugin/" target="_blank" rel="noopener">Maven Plugin Docs</a>
+                <a class="topic-link" href="https://github.com/find-sec-bugs/find-sec-bugs" target="_blank" rel="noopener">find-sec-bugs GitHub</a>
+              </div>
+            </div>
+          </div>
+          <div class="topic-item" id="t-5-7" onclick="toggleTopic('t-5-7')">
+            <div class="topic-check"><svg class="topic-check-svg" width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div class="topic-content">
+              <div class="topic-title">Bandit severity/confidence flags, skipping false positives with inline <code># nosec</code></div>
+              <div class="topic-links">
+                <a class="topic-link" href="https://bandit.readthedocs.io/en/latest/config.html" target="_blank" rel="noopener">Bandit Configuration</a>
+              </div>
+            </div>
+          </div>
+          <div class="topic-item" id="t-5-8" onclick="toggleTopic('t-5-8')">
+            <div class="topic-check"><svg class="topic-check-svg" width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div class="topic-content">
+              <div class="topic-title">TruffleHog verified vs unverified secrets — exit codes, CI integration</div>
+              <div class="topic-links">
+                <a class="topic-link" href="https://github.com/marketplace/actions/trufflehog-oss" target="_blank" rel="noopener">TruffleHog GitHub Action</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section lab">
+        <div class="section-header"><span class="section-icon">🧪</span><span class="section-label">Lab</span></div>
+        <div class="topics">
+          <div class="topic-item" id="t-5-9" onclick="toggleTopic('t-5-9')">
+            <div class="topic-check"><svg class="topic-check-svg" width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div class="topic-content">
+              <div class="topic-title">Run Bandit on a Python codebase; interpret severity HIGH/MEDIUM/LOW findings</div>
+              <div class="topic-links">
+                <a class="topic-link" href="https://github.com/PyCQA/bandit" target="_blank" rel="noopener">Bandit GitHub</a>
+              </div>
+              <div class="topic-note">Command: <code>bandit -r ./src -f json -o bandit-report.json</code></div>
+            </div>
+          </div>
+          <div class="topic-item" id="t-5-10" onclick="toggleTopic('t-5-10')">
+            <div class="topic-check"><svg class="topic-check-svg" width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div class="topic-content">
+              <div class="topic-title">Run TruffleHog against a git repo to find committed secrets</div>
+              <div class="topic-links">
+                <a class="topic-link" href="https://github.com/trufflesecurity/trufflehog" target="_blank" rel="noopener">TruffleHog GitHub</a>
+              </div>
+              <div class="topic-note">Test with: <code>trufflehog git https://github.com/trufflesecurity/test_keys</code> (public test repo)</div>
+            </div>
+          </div>
+          <div class="topic-item" id="t-5-11" onclick="toggleTopic('t-5-11')">
+            <div class="topic-check"><svg class="topic-check-svg" width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div class="topic-content">
+              <div class="topic-title">Add SAST job (Bandit or SpotBugs) to CI pipeline; publish reports as artifacts</div>
+              <div class="topic-links">
+                <a class="topic-link" href="https://docs.gitlab.com/user/application_security/sast/" target="_blank" rel="noopener">GitLab SAST Guide</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════
+       CHAPTER 6 — DAST
+  ════════════════════════════════════════ -->
+  <div class="chapter" id="ch6">
+    <div class="chapter-header" onclick="toggleChapter('ch6')">
+      <div class="chapter-num">06</div>
+      <div class="chapter-meta">
+        <div class="chapter-title">Dynamic Application Security Testing (DAST)</div>
+        <div class="chapter-tag-row">
+          <span class="tag tag-amber">OWASP ZAP</span>
+          <span class="tag tag-blue">Burp Dastardly</span>
+        </div>
+        <div class="chapter-progress-wrap">
+          <div class="chapter-bar"><div class="chapter-bar-fill" id="ch6-bar"></div></div>
+          <div class="chapter-pct" id="ch6-pct">0%</div>
+        </div>
+      </div>
+      <svg class="chevron" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M7.293 4.293a1 1 0 011.414 0l5 5a1 1 0 010 1.414l-5 5a1 1 0 01-1.414-1.414L11.586 10 7.293 5.707a1 1 0 010-1.414z"/></svg>
+    </div>
+    <div class="chapter-body">
+
+      <div class="section read">
+        <div class="section-header"><span class="section-icon">📖</span><span class="section-label">Read</span></div>
+        <div class="topics">
+          <div class="topic-item" id="t-6-1" onclick="toggleTopic('t-6-1')">
+            <div class="topic-check"><svg class="topic-check-svg" width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div class="topic-content">
+              <div class="topic-title">DAST vs SAST — live app scanning, active/passive scan modes</div>
+              <div class="topic-links">
+                <a class="topic-link owasp" href="https://owasp.org/www-community/controls/Static_Code_Analysis" target="_blank" rel="noopener">OWASP: Static vs Dynamic</a>
+              </div>
+            </div>
+          </div>
+          <div class="topic-item" id="t-6-2" onclick="toggleTopic('t-6-2')">
+            <div class="topic-check"><svg class="topic-check-svg" width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div class="topic-content">
+              <div class="topic-title">OWASP ZAP — proxy, active scanner, spider, alerts</div>
+              <div class="topic-links">
+                <a class="topic-link owasp" href="https://www.zaproxy.org/" target="_blank" rel="noopener">ZAP Homepage</a>
+                <a class="topic-link" href="https://www.zaproxy.org/docs/desktop/start/" target="_blank" rel="noopener">Getting Started</a>
+                <a class="topic-link" href="https://github.com/zaproxy/zaproxy" target="_blank" rel="noopener">GitHub</a>
+              </div>
+              <div class="topic-note">World's most widely used open-source web app scanner. Runs as a proxy between your browser and target.</div>
+            </div>
+          </div>
+          <div class="topic-item" id="t-6-3" onclick="toggleTopic('t-6-3')">
+            <div class="topic-check"><svg class="topic-check-svg" width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div class="topic-content">
+              <div class="topic-title">ZAP API & automation framework for CI/CD integration</div>
+              <div class="topic-links">
+                <a class="topic-link" href="https://www.zaproxy.org/docs/api/" target="_blank" rel="noopener">ZAP API Docs</a>
+                <a class="topic-link" href="https://www.zaproxy.org/docs/" target="_blank" rel="noopener">ZAP All Docs</a>
+              </div>
+            </div>
+          </div>
+          <div class="topic-item" id="t-6-4" onclick="toggleTopic('t-6-4')">
+            <div class="topic-check"><svg class="topic-check-svg" width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div class="topic-content">
+              <div class="topic-title">Burp Suite Dastardly — free CI-friendly DAST scanner</div>
+              <div class="topic-links">
+                <a class="topic-link" href="https://portswigger.net/burp/dastardly" target="_blank" rel="noopener">Dastardly Homepage</a>
+                <a class="topic-link" href="https://github.com/PortSwigger/dastardly-github-action" target="_blank" rel="noopener">GitHub Action</a>
+              </div>
+              <div class="topic-note">Docker-based scanner from PortSwigger; runs 7 checks including XSS, SQL injection. Free for CI use.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section study">
+        <div class="section-header"><span class="section-icon">🎓</span><span class="section-label">Study</span></div>
+        <div class="topics">
+          <div class="topic-item" id="t-6-5" onclick="toggleTopic('t-6-5')">
+            <div class="topic-check"><svg class="topic-check-svg" width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div class="topic-content">
+              <div class="topic-title">ZAP scan types — Baseline, Full Scan, API Scan; reading alert HTML report</div>
+              <div class="topic-links">
+                <a class="topic-link" href="https://www.zaproxy.org/docs/scans/" target="_blank" rel="noopener">ZAP Scan Types</a>
+              </div>
+            </div>
+          </div>
+          <div class="topic-item" id="t-6-6" onclick="toggleTopic('t-6-6')">
+            <div class="topic-check"><svg class="topic-check-svg" width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div class="topic-content">
+              <div class="topic-title">ZAP mapping to OWASP Top 10 2021</div>
+              <div class="topic-links">
+                <a class="topic-link owasp" href="https://www.zaproxy.org/docs/guides/zapping-the-top-10-2021/" target="_blank" rel="noopener">ZAPping the Top 10 (2021)</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section lab">
+        <div class="section-header"><span class="section-icon">🧪</span><span class="section-label">Lab</span></div>
+        <div class="topics">
+          <div class="topic-item" id="t-6-7" onclick="toggleTopic('t-6-7')">
+            <div class="topic-check"><svg class="topic-check-svg" width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div class="topic-content">
+              <div class="topic-title">Run ZAP Baseline scan against OWASP Juice Shop (Docker) and review the report</div>
+              <div class="topic-links">
+                <a class="topic-link owasp" href="https://owasp.org/www-project-juice-shop/" target="_blank" rel="noopener">OWASP Juice Shop</a>
+                <a class="topic-link" href="https://github.com/OWASP/www-project-juice-shop" target="_blank" rel="noopener">Juice Shop GitHub</a>
+              </div>
+              <div class="topic-note">Start Juice Shop: <code>docker run -d -p 3000:3000 bkimminich/juice-shop</code><br>Then run ZAP baseline scan against <code>http://localhost:3000</code></div>
+            </div>
+          </div>
+          <div class="topic-item" id="t-6-8" onclick="toggleTopic('t-6-8')">
+            <div class="topic-check"><svg class="topic-check-svg" width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div class="topic-content">
+              <div class="topic-title">Integrate ZAP Baseline scan into CI pipeline using the Docker image; fail on High alerts</div>
+              <div class="topic-links">
+                <a class="topic-link" href="https://www.zaproxy.org/docs/docker/" target="_blank" rel="noopener">ZAP Docker Docs</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════
+       CHAPTER 7 — Infrastructure as Code
+  ════════════════════════════════════════ -->
+  <div class="chapter" id="ch7">
+    <div class="chapter-header" onclick="toggleChapter('ch7')">
+      <div class="chapter-num">07</div>
+      <div class="chapter-meta">
+        <div class="chapter-title">Infrastructure as Code — Hardening</div>
+        <div class="chapter-tag-row">
+          <span class="tag tag-green">Ansible</span>
+          <span class="tag tag-green">Docker Hardening</span>
+          <span class="tag tag-amber">IaC Security</span>
+        </div>
+        <div class="chapter-progress-wrap">
+          <div class="chapter-bar"><div class="chapter-bar-fill" id="ch7-bar"></div></div>
+          <div class="chapter-pct" id="ch7-pct">0%</div>
+        </div>
+      </div>
+      <svg class="chevron" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M7.293 4.293a1 1 0 011.414 0l5 5a1 1 0 010 1.414l-5 5a1 1 0 01-1.414-1.414L11.586 10 7.293 5.707a1 1 0 010-1.414z"/></svg>
+    </div>
+    <div class="chapter-body">
+
+      <div class="section read">
+        <div class="section-header"><span class="section-icon">📖</span><span class="section-label">Read</span></div>
+        <div class="topics">
+          <div class="topic-item" id="t-7-1" onclick="toggleTopic('t-7-1')">
+            <div class="topic-check"><svg class="topic-check-svg" width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div class="topic-content">
+              <div class="topic-title">Ansible playbooks for server hardening — SSH, firewall, user accounts</div>
+              <div class="topic-links">
+                <a class="topic-link" href="https://docs.ansible.com/" target="_blank" rel="noopener">Ansible Docs</a>
+                <a class="topic-link" href="https://github.com/dev-sec/ansible-collection-hardening" target="_blank" rel="noopener">dev-sec Hardening Collection</a>
+              </div>
+              <div class="topic-note">The dev-sec collection provides battle-tested OS hardening roles for Linux servers.</div>
+            </div>
+          </div>
+          <div class="topic-item" id="t-7-2" onclick="toggleTopic('t-7-2')">
+            <div class="topic-check"><svg class="topic-check-svg" width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div class="topic-content">
+              <div class="topic-title">Docker container hardening — non-root users, read-only fs, capabilities, seccomp</div>
+              <div class="topic-links">
+                <a class="topic-link" href="https://docs.docker.com/engine/security/" target="_blank" rel="noopener">Docker Security Docs</a>
+                <a class="topic-link" href="https://docs.docker.com/reference/cli/docker/container/run/#security-opt" target="_blank" rel="noopener">--security-opt Flag</a>
+              </div>
+            </div>
+          </div>
+          <div class="topic-item" id="t-7-3" onclick="toggleTopic('t-7-3')">
+            <div class="topic-check"><svg class="topic-check-svg" width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div class="topic-content">
+              <div class="topic-title">CIS Benchmarks — hardening standards for Linux and Docker</div>
+              <div class="topic-links">
+                <a class="topic-link" href="https://www.cisecurity.org/cis-benchmarks" target="_blank" rel="noopener">CIS Benchmarks</a>
+                <a class="topic-link" href="https://github.com/docker/docker-bench-security" target="_blank" rel="noopener">Docker Bench Security</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section study">
+        <div class="section-header"><span class="section-icon">🎓</span><span class="section-label">Study</span></div>
+        <div class="topics">
+          <div class="topic-item" id="t-7-4" onclick="toggleTopic('t-7-4')">
+            <div class="topic-check"><svg class="topic-check-svg" width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div class="topic-content">
+              <div class="topic-title">Ansible roles, variables, templates (Jinja2), idempotency</div>
+              <div class="topic-links">
+                <a class="topic-link" href="https://docs.ansible.com/ansible/latest/playbook_guide/playbooks_reuse_roles.html" target="_blank" rel="noopener">Ansible Roles Guide</a>
+              </div>
+            </div>
+          </div>
+          <div class="topic-item" id="t-7-5" onclick="toggleTopic('t-7-5')">
+            <div class="topic-check"><svg class="topic-check-svg" width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div class="topic-content">
+              <div class="topic-title">Trivy — container image vulnerability scanner</div>
+              <div class="topic-links">
+                <a class="topic-link" href="https://trivy.dev/" target="_blank" rel="noopener">Trivy Site</a>
+                <a class="topic-link" href="https://github.com/aquasecurity/trivy" target="_blank" rel="noopener">GitHub</a>
+              </div>
+              <div class="topic-note">Scans container images, file systems, and IaC for CVEs and misconfigurations. Command: <code>trivy image &lt;image&gt;</code></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section lab">
+        <div class="section-header"><span class="section-icon">🧪</span><span class="section-label">Lab</span></div>
+        <div class="topics">
+          <div class="topic-item" id="t-7-6" onclick="toggleTopic('t-7-6')">
+            <div class="topic-check"><svg class="topic-check-svg" width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div class="topic-content">
+              <div class="topic-title">Write an Ansible playbook that hardens SSH: disable root login, change port, enforce key-only auth</div>
+              <div class="topic-links">
+                <a class="topic-link" href="https://docs.ansible.com/ansible/latest/collections/ansible/builtin/lineinfile_module.html" target="_blank" rel="noopener">lineinfile module</a>
+              </div>
+            </div>
+          </div>
+          <div class="topic-item" id="t-7-7" onclick="toggleTopic('t-7-7')">
+            <div class="topic-check"><svg class="topic-check-svg" width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div class="topic-content">
+              <div class="topic-title">Scan a Docker image with Trivy; interpret CRITICAL/HIGH CVEs and upgrade base image</div>
+              <div class="topic-links">
+                <a class="topic-link" href="https://trivy.dev/latest/docs/target/container_image/" target="_blank" rel="noopener">Trivy: Container Images</a>
+              </div>
+            </div>
+          </div>
+          <div class="topic-item" id="t-7-8" onclick="toggleTopic('t-7-8')">
+            <div class="topic-check"><svg class="topic-check-svg" width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div class="topic-content">
+              <div class="topic-title">Run Docker Bench Security script against your running containers</div>
+              <div class="topic-links">
+                <a class="topic-link" href="https://github.com/docker/docker-bench-security" target="_blank" rel="noopener">Docker Bench GitHub</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════
+       CHAPTER 8 — Compliance as Code
+  ════════════════════════════════════════ -->
+  <div class="chapter" id="ch8">
+    <div class="chapter-header" onclick="toggleChapter('ch8')">
+      <div class="chapter-num">08</div>
+      <div class="chapter-meta">
+        <div class="chapter-title">Compliance as Code</div>
+        <div class="chapter-tag-row">
+          <span class="tag tag-green">InSpec</span>
+          <span class="tag tag-amber">OpenSCAP</span>
+          <span class="tag tag-blue">Policy Automation</span>
+        </div>
+        <div class="chapter-progress-wrap">
+          <div class="chapter-bar"><div class="chapter-bar-fill" id="ch8-bar"></div></div>
+          <div class="chapter-pct" id="ch8-pct">0%</div>
+        </div>
+      </div>
+      <svg class="chevron" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M7.293 4.293a1 1 0 011.414 0l5 5a1 1 0 010 1.414l-5 5a1 1 0 01-1.414-1.414L11.586 10 7.293 5.707a1 1 0 010-1.414z"/></svg>
+    </div>
+    <div class="chapter-body">
+
+      <div class="section read">
+        <div class="section-header"><span class="section-icon">📖</span><span class="section-label">Read</span></div>
+        <div class="topics">
+          <div class="topic-item" id="t-8-1" onclick="toggleTopic('t-8-1')">
+            <div class="topic-check"><svg class="topic-check-svg" width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div class="topic-content">
+              <div class="topic-title">Compliance as Code concepts — controls, profiles, waivers</div>
+              <div class="topic-links">
+                <a class="topic-link" href="https://docs.chef.io/inspec/" target="_blank" rel="noopener">Chef InSpec Docs</a>
+                <a class="topic-link" href="https://github.com/inspec/inspec" target="_blank" rel="noopener">InSpec GitHub</a>
+              </div>
+            </div>
+          </div>
+          <div class="topic-item" id="t-8-2" onclick="toggleTopic('t-8-2')">
+            <div class="topic-check"><svg class="topic-check-svg" width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div class="topic-content">
+              <div class="topic-title">InSpec profile structure — controls, describe blocks, resources</div>
+              <div class="topic-links">
+                <a class="topic-link" href="https://docs.chef.io/inspec/profiles/" target="_blank" rel="noopener">InSpec Profiles</a>
+                <a class="topic-link" href="https://docs.chef.io/inspec/resources/" target="_blank" rel="noopener">InSpec Resources Reference</a>
+              </div>
+            </div>
+          </div>
+          <div class="topic-item" id="t-8-3" onclick="toggleTopic('t-8-3')">
+            <div class="topic-check"><svg class="topic-check-svg" width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div class="topic-content">
+              <div class="topic-title">OpenSCAP — SCAP standard, XCCDF, OVAL, scanning Linux</div>
+              <div class="topic-links">
+                <a class="topic-link" href="https://www.open-scap.org/" target="_blank" rel="noopener">OpenSCAP Site</a>
+                <a class="topic-link" href="https://github.com/OpenSCAP/openscap" target="_blank" rel="noopener">OpenSCAP GitHub</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section study">
+        <div class="section-header"><span class="section-icon">🎓</span><span class="section-label">Study</span></div>
+        <div class="topics">
+          <div class="topic-item" id="t-8-4" onclick="toggleTopic('t-8-4')">
+            <div class="topic-check"><svg class="topic-check-svg" width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div class="topic-content">
+              <div class="topic-title">InSpec CLI — exec, check, init, archive; JSON reporter output</div>
+              <div class="topic-links">
+                <a class="topic-link" href="https://docs.chef.io/inspec/cli/" target="_blank" rel="noopener">InSpec CLI Reference</a>
+              </div>
+            </div>
+          </div>
+          <div class="topic-item" id="t-8-5" onclick="toggleTopic('t-8-5')">
+            <div class="topic-check"><svg class="topic-check-svg" width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div class="topic-content">
+              <div class="topic-title">dev-sec InSpec profiles — OS hardening, SSH hardening, Docker hardening baselines</div>
+              <div class="topic-links">
+                <a class="topic-link" href="https://github.com/dev-sec/linux-baseline" target="_blank" rel="noopener">Linux Baseline Profile</a>
+                <a class="topic-link" href="https://github.com/dev-sec/ssh-baseline" target="_blank" rel="noopener">SSH Baseline Profile</a>
+              </div>
+            </div>
+          </div>
+          <div class="topic-item" id="t-8-6" onclick="toggleTopic('t-8-6')">
+            <div class="topic-check"><svg class="topic-check-svg" width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div class="topic-content">
+              <div class="topic-title">SCAP Security Guide (SSG) — pre-built compliance profiles for RHEL, Ubuntu, Docker</div>
+              <div class="topic-links">
+                <a class="topic-link" href="https://github.com/ComplianceAsCode/content" target="_blank" rel="noopener">ComplianceAsCode GitHub</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section lab">
+        <div class="section-header"><span class="section-icon">🧪</span><span class="section-label">Lab</span></div>
+        <div class="topics">
+          <div class="topic-item" id="t-8-7" onclick="toggleTopic('t-8-7')">
+            <div class="topic-check"><svg class="topic-check-svg" width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div class="topic-content">
+              <div class="topic-title">Write a custom InSpec profile with 3+ controls: check SSH config, verify firewall, confirm file permissions</div>
+              <div class="topic-links">
+                <a class="topic-link" href="https://docs.chef.io/inspec/profiles/" target="_blank" rel="noopener">InSpec Profiles</a>
+                <a class="topic-link" href="https://docs.chef.io/inspec/resources/" target="_blank" rel="noopener">Resources Reference</a>
+              </div>
+              <div class="topic-note">Run: <code>inspec exec ./my-profile --reporter json:report.json cli</code></div>
+            </div>
+          </div>
+          <div class="topic-item" id="t-8-8" onclick="toggleTopic('t-8-8')">
+            <div class="topic-check"><svg class="topic-check-svg" width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div class="topic-content">
+              <div class="topic-title">Run the dev-sec linux-baseline profile against a VM or Docker container</div>
+              <div class="topic-links">
+                <a class="topic-link" href="https://github.com/dev-sec/linux-baseline" target="_blank" rel="noopener">linux-baseline GitHub</a>
+              </div>
+              <div class="topic-note">Command: <code>inspec exec https://github.com/dev-sec/linux-baseline -t ssh://user@host</code></div>
+            </div>
+          </div>
+          <div class="topic-item" id="t-8-9" onclick="toggleTopic('t-8-9')">
+            <div class="topic-check"><svg class="topic-check-svg" width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div class="topic-content">
+              <div class="topic-title">Add InSpec compliance check to CI pipeline; fail on critical control failures</div>
+              <div class="topic-links">
+                <a class="topic-link" href="https://docs.chef.io/inspec/cli/#exec" target="_blank" rel="noopener">inspec exec CLI</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════
+       CHAPTER 9 — Vulnerability Management
+  ════════════════════════════════════════ -->
+  <div class="chapter" id="ch9">
+    <div class="chapter-header" onclick="toggleChapter('ch9')">
+      <div class="chapter-num">09</div>
+      <div class="chapter-meta">
+        <div class="chapter-title">Vulnerability Management — DefectDojo</div>
+        <div class="chapter-tag-row">
+          <span class="tag tag-amber">DefectDojo</span>
+          <span class="tag tag-green">Triage</span>
+          <span class="tag tag-blue">Risk Management</span>
+        </div>
+        <div class="chapter-progress-wrap">
+          <div class="chapter-bar"><div class="chapter-bar-fill" id="ch9-bar"></div></div>
+          <div class="chapter-pct" id="ch9-pct">0%</div>
+        </div>
+      </div>
+      <svg class="chevron" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M7.293 4.293a1 1 0 011.414 0l5 5a1 1 0 010 1.414l-5 5a1 1 0 01-1.414-1.414L11.586 10 7.293 5.707a1 1 0 010-1.414z"/></svg>
+    </div>
+    <div class="chapter-body">
+
+      <div class="section read">
+        <div class="section-header"><span class="section-icon">📖</span><span class="section-label">Read</span></div>
+        <div class="topics">
+          <div class="topic-item" id="t-9-1" onclick="toggleTopic('t-9-1')">
+            <div class="topic-check"><svg class="topic-check-svg" width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div class="topic-content">
+              <div class="topic-title">Vulnerability management lifecycle — discover, triage, remediate, verify</div>
+              <div class="topic-links">
+                <a class="topic-link" href="https://docs.defectdojo.com/" target="_blank" rel="noopener">DefectDojo Docs</a>
+                <a class="topic-link" href="https://github.com/DefectDojo/django-DefectDojo" target="_blank" rel="noopener">GitHub</a>
+              </div>
+            </div>
+          </div>
+          <div class="topic-item" id="t-9-2" onclick="toggleTopic('t-9-2')">
+            <div class="topic-check"><svg class="topic-check-svg" width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div class="topic-content">
+              <div class="topic-title">DefectDojo core concepts — Products, Engagements, Tests, Findings</div>
+              <div class="topic-links">
+                <a class="topic-link" href="https://docs.defectdojo.com/get_started/about/about_defectdojo/" target="_blank" rel="noopener">About DefectDojo</a>
+              </div>
+              <div class="topic-note">DefectDojo ingests reports from 200+ tools (ZAP, Bandit, Dep-Check, etc.) and deduplicates findings centrally.</div>
+            </div>
+          </div>
+          <div class="topic-item" id="t-9-3" onclick="toggleTopic('t-9-3')">
+            <div class="topic-check"><svg class="topic-check-svg" width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div class="topic-content">
+              <div class="topic-title">CVSS scoring — Base, Temporal, Environmental metrics; severity tiers</div>
+              <div class="topic-links">
+                <a class="topic-link" href="https://www.first.org/cvss/" target="_blank" rel="noopener">CVSS Spec (FIRST)</a>
+                <a class="topic-link" href="https://nvd.nist.gov/vuln-metrics/cvss" target="_blank" rel="noopener">NVD CVSS Calculator</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section study">
+        <div class="section-header"><span class="section-icon">🎓</span><span class="section-label">Study</span></div>
+        <div class="topics">
+          <div class="topic-item" id="t-9-4" onclick="toggleTopic('t-9-4')">
+            <div class="topic-check"><svg class="topic-check-svg" width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div class="topic-content">
+              <div class="topic-title">DefectDojo installation via Docker Compose and initial setup</div>
+              <div class="topic-links">
+                <a class="topic-link" href="https://docs.defectdojo.com/get_started/" target="_blank" rel="noopener">Get Started</a>
+                <a class="topic-link" href="https://demo.defectdojo.org/" target="_blank" rel="noopener">Live Demo</a>
+              </div>
+              <div class="topic-note">Demo credentials: admin / 1Defectdojo@demo#appsec · The demo resets daily.</div>
+            </div>
+          </div>
+          <div class="topic-item" id="t-9-5" onclick="toggleTopic('t-9-5')">
+            <div class="topic-check"><svg class="topic-check-svg" width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div class="topic-content">
+              <div class="topic-title">DefectDojo REST API — importing scan results, managing findings programmatically</div>
+              <div class="topic-links">
+                <a class="topic-link" href="https://docs.defectdojo.com/integrations/api-v2-docs/" target="_blank" rel="noopener">API v2 Docs</a>
+              </div>
+            </div>
+          </div>
+          <div class="topic-item" id="t-9-6" onclick="toggleTopic('t-9-6')">
+            <div class="topic-check"><svg class="topic-check-svg" width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div class="topic-content">
+              <div class="topic-title">Deduplication strategies, SLA configuration, false positive marking in DefectDojo</div>
+              <div class="topic-links">
+                <a class="topic-link" href="https://docs.defectdojo.com/" target="_blank" rel="noopener">DefectDojo Docs</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section lab">
+        <div class="section-header"><span class="section-icon">🧪</span><span class="section-label">Lab</span></div>
+        <div class="topics">
+          <div class="topic-item" id="t-9-7" onclick="toggleTopic('t-9-7')">
+            <div class="topic-check"><svg class="topic-check-svg" width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div class="topic-content">
+              <div class="topic-title">Deploy DefectDojo locally with Docker Compose; create a Product and Engagement</div>
+              <div class="topic-links">
+                <a class="topic-link" href="https://github.com/DefectDojo/django-DefectDojo" target="_blank" rel="noopener">DefectDojo GitHub</a>
+                <a class="topic-link" href="https://docs.defectdojo.com/get_started/" target="_blank" rel="noopener">Install Guide</a>
+              </div>
+              <div class="topic-note">Quickstart: <code>git clone https://github.com/DefectDojo/django-DefectDojo && cd django-DefectDojo && docker compose up -d</code></div>
+            </div>
+          </div>
+          <div class="topic-item" id="t-9-8" onclick="toggleTopic('t-9-8')">
+            <div class="topic-check"><svg class="topic-check-svg" width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div class="topic-content">
+              <div class="topic-title">Import Bandit, Dependency-Check, and ZAP scan reports into DefectDojo; observe deduplication</div>
+              <div class="topic-links">
+                <a class="topic-link" href="https://docs.defectdojo.com/integrations/supported-tools/" target="_blank" rel="noopener">Supported Tools (200+)</a>
+              </div>
+            </div>
+          </div>
+          <div class="topic-item" id="t-9-9" onclick="toggleTopic('t-9-9')">
+            <div class="topic-check"><svg class="topic-check-svg" width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div class="topic-content">
+              <div class="topic-title">Automate report upload from CI pipeline using DefectDojo REST API; gate on open Criticals</div>
+              <div class="topic-links">
+                <a class="topic-link" href="https://docs.defectdojo.com/integrations/api-v2-docs/" target="_blank" rel="noopener">API v2 Reference</a>
+              </div>
+              <div class="topic-note">Full pipeline: Scan → Upload report → Query findings → Fail CI if CRITICAL count &gt; 0</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</div><!-- /course -->
+
+<footer class="footer">
+  Self Learning Path · DevSecOps<br>
+  All resource links verified as of June 2026 · Progress saved locally in your browser
+</footer>
+
+<script>
+// ── STORAGE ──────────────────────────────────────────────────────────────
+const STORE_KEY = 'cdp101_progress';
+
+function loadState() {
+  try { return JSON.parse(localStorage.getItem(STORE_KEY)) || {}; }
+  catch { return {}; }
+}
+function saveState(s) {
+  try { localStorage.setItem(STORE_KEY, JSON.stringify(s)); } catch {}
+}
+
+// ── TOPIC TOGGLE ─────────────────────────────────────────────────────────
+function toggleTopic(id) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  const s = loadState();
+  if (s[id]) { delete s[id]; } else { s[id] = true; }
+  saveState(s);
+  applyState(s);
+  updateAllProgress();
+}
+
+function applyState(s) {
+  document.querySelectorAll('.topic-item').forEach(el => {
+    if (s[el.id]) { el.classList.add('done'); }
+    else { el.classList.remove('done'); }
+  });
+}
+
+// ── CHAPTER TOGGLE ───────────────────────────────────────────────────────
+function toggleChapter(id) {
+  const ch = document.getElementById(id);
+  if (!ch) return;
+  ch.classList.toggle('open');
+}
+
+// ── PROGRESS ─────────────────────────────────────────────────────────────
+const CHAPTERS = ['ch1','ch2','ch3','ch4','ch5','ch6','ch7','ch8','ch9'];
+
+function getChapterTopics(chId) {
+  const ch = document.getElementById(chId);
+  if (!ch) return [];
+  return Array.from(ch.querySelectorAll('.topic-item'));
+}
+
+function updateChapterProgress(chId, s) {
+  const topics = getChapterTopics(chId);
+  if (!topics.length) return { done: 0, total: 0 };
+  const done = topics.filter(t => s[t.id]).length;
+  const pct = Math.round((done / topics.length) * 100);
+  const bar = document.getElementById(chId + '-bar');
+  const pctEl = document.getElementById(chId + '-pct');
+  if (bar) bar.style.width = pct + '%';
+  if (pctEl) pctEl.textContent = pct + '%';
+  return { done, total: topics.length };
+}
+
+function updateAllProgress() {
+  const s = loadState();
+  let totalDone = 0, totalAll = 0;
+  CHAPTERS.forEach(chId => {
+    const { done, total } = updateChapterProgress(chId, s);
+    totalDone += done; totalAll += total;
+  });
+  const gPct = totalAll ? Math.round((totalDone / totalAll) * 100) : 0;
+  const gFill = document.getElementById('globalFill');
+  const gPctEl = document.getElementById('globalPct');
+  if (gFill) gFill.style.width = gPct + '%';
+  if (gPctEl) gPctEl.textContent = gPct + '%';
+}
+
+// ── RESET ─────────────────────────────────────────────────────────────────
+function resetAll() {
+  if (!confirm('Reset all progress? This cannot be undone.')) return;
+  localStorage.removeItem(STORE_KEY);
+  applyState({});
+  updateAllProgress();
+}
+
+// ── INIT ──────────────────────────────────────────────────────────────────
+(function init() {
+  const s = loadState();
+  applyState(s);
+  updateAllProgress();
+  // open first chapter by default
+  const ch1 = document.getElementById('ch1');
+  if (ch1) ch1.classList.add('open');
+})();
+</script>
+</body>
+</html>
